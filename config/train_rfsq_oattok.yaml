@@ -1,0 +1,32 @@
+defaults:
+  - train_oattok
+  - _self_
+
+name: train_rfsq_oattok
+
+tokenizer:
+  _target_: rfsq.RFSQTokenizer
+  quantizer:
+    _target_: rfsq.RFSQ
+    latent_horizon: ${tokenizer.encoder.num_registers}
+
+training:
+  resume: false
+
+dataloader:
+  batch_size: 64
+
+val_dataloader:
+  batch_size: 64
+
+logging:
+  mode: disabled
+
+task:
+  tokenizer:
+    dataset:
+      zarr_path: ${oc.env:LIBERO_ZARR,data/libero/libero10_N500.zarr}
+
+hydra:
+  searchpath:
+    - file://oat/oat/config

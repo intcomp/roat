@@ -1,0 +1,41 @@
+defaults:
+  - train_oatpolicy
+  - _self_
+
+name: train_rfsq_pair_scp_p025
+_target_: workspace.TrainPairedPolicyWorkspace
+
+policy:
+  _target_: policy.RFSQPairOATPolicy
+  action_tokenizer:
+    _target_: rfsq.RFSQTokenizer.from_checkpoint
+    checkpoint: ???
+
+training:
+  resume: false
+  num_epochs: 701
+  rollout_every: 50
+
+dataloader:
+  num_workers: 0
+  persistent_workers: false
+
+val_dataloader:
+  num_workers: 0
+  persistent_workers: false
+
+logging:
+  mode: disabled
+  project: oat-rfsq-pair-scp
+
+task:
+  policy:
+    lazy_eval: false
+    env_runner:
+      _target_: workspace.TrainingLiberoRunner
+    dataset:
+      zarr_path: ${oc.env:LIBERO_ZARR,data/libero/libero10_N500.zarr}
+
+hydra:
+  searchpath:
+    - file://oat/oat/config

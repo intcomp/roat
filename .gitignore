@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.libero/
+data/
+output/
+checkpoints/
+wandb/
+*.ckpt
