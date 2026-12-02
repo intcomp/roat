@@ -2,7 +2,7 @@ defaults:
   - train_oatpolicy
   - _self_
 
-name: train_rfsq_pair_scp_p025
+name: roat-policy
 _target_: workspace.TrainPairedPolicyWorkspace
 
 policy:
@@ -13,7 +13,7 @@ policy:
 
 training:
   resume: false
-  num_epochs: 701
+  num_epochs: 1001
   rollout_every: 50
 
 dataloader:

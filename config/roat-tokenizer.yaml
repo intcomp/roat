@@ -2,7 +2,7 @@ defaults:
   - train_oattok
   - _self_
 
-name: train_rfsq_oattok
+name: roat-tokenizer
 
 tokenizer:
   _target_: rfsq.RFSQTokenizer
