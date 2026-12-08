@@ -1,7 +1,10 @@
 # Residual Ordered Action Tokenization (ROAT)
 
 Official implementation of **Residual Ordered Action Tokenization**.
-[Paper](https://arxiv.org/abs/2612.00919)
+
+[![arXiv Paper](https://img.shields.io/badge/arXiv%20Paper-B31B1B)](https://arxiv.org/abs/2612.00919)
+[![Hugging Face Checkpoints](https://img.shields.io/badge/Hugging%20Face%20Checkpoints-FFD21E?logo=huggingface)](https://huggingface.co/yangzhixing/ROAT-LIBERO-Checkpoints)
+[![Hugging Face Datasets](https://img.shields.io/badge/Hugging%20Face%20Datasets-FFD21E?logo=huggingface)](https://huggingface.co/datasets/yangzhixing/ROAT-DATASETS)
 
 ## Overview
 
@@ -59,6 +62,8 @@ Download and extract LIBERO-10 N500 to `data/libero/libero10_N500.zarr`, or
 set `LIBERO_ZARR` to the extracted Zarr directory.
 [LIBERO-10 N500 dataset](https://huggingface.co/datasets/chaoqi-liu/libero10_N500.zarr/resolve/main/libero10_N500.zarr.zip?download=true)
 
+See the [ROAT datasets on Hugging Face](https://huggingface.co/datasets/yangzhixing/ROAT-DATASETS) for available datasets.
+
 The entry points configure LIBERO asset paths on first use and default to EGL
 for rendering.
 
@@ -81,6 +86,10 @@ oat/.venv/bin/python train.py --config-name roat-policy \
 
 Pass the tokenizer checkpoint from the first stage to train the policy with
 a frozen tokenizer. Hydra writes checkpoints and metrics under `output/`.
+
+## Pretrained Checkpoints
+
+Download the [ROAT LIBERO checkpoints](https://huggingface.co/yangzhixing/ROAT-LIBERO-Checkpoints) from Hugging Face. Pass the local checkpoint paths to the evaluation command below.
 
 ## LIBERO-10 Evaluation
 
